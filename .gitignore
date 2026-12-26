@@ -1,0 +1,10 @@
+# build
+/gittrail
+/gittrail.exe
+
+# private: your account, reports, word lists and old history
+owner.go
+*.html
+*.json
+words*.txt
+gittrail-fix/
