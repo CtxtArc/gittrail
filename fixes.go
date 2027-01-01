@@ -26,7 +26,7 @@ func traceTerms(r *Report) []string {
 func eachClone(repos []Repo, workers int, visit func(repo Repo, dir string)) {
 	tmp, err := os.MkdirTemp("", "gittrail-files-")
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "  files not checked:", err)
+		fmt.Fprintln(os.Stderr, "  "+yellow("files not checked:"), err)
 		return
 	}
 	defer os.RemoveAll(tmp)
@@ -41,7 +41,7 @@ func eachClone(repos []Repo, workers int, visit func(repo Repo, dir string)) {
 				cmd := exec.Command("git", "clone", "--quiet", "--bare", "--", repos[i].CloneURL, dir)
 				cmd.Env = append(os.Environ(), "GIT_TERMINAL_PROMPT=0")
 				if err := cmd.Run(); err != nil {
-					fmt.Fprintf(os.Stderr, "  %s: NOT CHECKED (%v)\n", repos[i].Name, err)
+					fmt.Fprintf(os.Stderr, "  %s: %s (%v)\n", repos[i].Name, yellow("NOT CHECKED"), err)
 					continue
 				}
 				visit(repos[i], dir)

@@ -168,14 +168,14 @@ func findSensitive(args []string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Looking for %d words or sentences in the public repos of %s\n\n", len(words), user.Login)
+	fmt.Printf("%s Looking for %d words or sentences in the public repos of %s\n\n", cyan("[*]"), len(words), boldCyan(user.Login))
 	results := searchWords(repos, words, *workers)
 	for _, r := range results {
 		if r.Total() == 0 {
-			fmt.Printf("  [ok]    %s\n", r.Word)
+			fmt.Printf("  [%s]    %s\n", green("ok"), r.Word)
 			continue
 		}
-		fmt.Printf("  [FOUND] %s\n", r.Word)
+		fmt.Printf("  [%s] %s\n", red("FOUND"), r.Word)
 		last := ""
 		for _, h := range r.Files {
 			if p := h.Repo + "/" + h.Path; p != last {
@@ -205,7 +205,7 @@ func findSensitive(args []string) error {
 		f.Close()
 		return err
 	}
-	fmt.Println("\nReport:", *output, "(keep it private, it lists the words you searched for)")
+	fmt.Println("\n"+cyan("[*]"), "Report:", boldCyan(*output), "(keep it private, it lists the words you searched for)")
 	return f.Close()
 }
 

@@ -6,8 +6,8 @@
 //	gittrail find-sensitive   look for your own words in commits and files
 //	gittrail demo         report on a fictional developer, offline
 //
-// It works on the account you are signed in to, through gh or GITHUB_TOKEN, or
-// on your own account set in owner.go, which needs no sign-in.
+// Without a username it uses the account signed in through gh or GITHUB_TOKEN,
+// or the one set in owner.go, which needs no sign-in.
 package main
 
 import (
@@ -154,9 +154,9 @@ func collect(repos []Repo, workers int) (commits []Commit, scanned int, err erro
 
 				mu.Lock()
 				if cloneErr != nil {
-					fmt.Fprintf(os.Stderr, "  %s: skipped (%v)\n", repos[i].Name, cloneErr)
+					fmt.Fprintf(os.Stderr, "  %s: %s (%v)\n", repos[i].Name, yellow("skipped"), cloneErr)
 				} else {
-					fmt.Printf("  %s: %d commits\n", repos[i].Name, len(found))
+					fmt.Printf("  %s: %s\n", repos[i].Name, dim(fmt.Sprintf("%d commits", len(found))))
 					commits = append(commits, found...)
 					scanned++
 				}
@@ -172,8 +172,8 @@ func collect(repos []Repo, workers int) (commits []Commit, scanned int, err erro
 	return commits, scanned, nil
 }
 
-// account returns the owner of this copy, or else the signed-in user, with their
-// public repos. A given username only guards against the wrong one.
+// account returns the given user, or else the owner of this copy, or else the
+// signed-in user, with their public repos.
 
 func account(login string) (User, []Repo, error) {
 	var user User
@@ -210,7 +210,7 @@ func scan(login, email, also string, workers int) (User, []Repo, *Report, error)
 			user.Declared = append(user.Declared, v)
 		}
 	}
-	fmt.Printf("\nScanning %d public repos of %s\n", len(repos), user.Login)
+	fmt.Printf("%s Scanning %d public repos of %s\n", cyan("[*]"), len(repos), boldCyan(user.Login))
 	commits, scanned, err := collect(repos, workers)
 	if err != nil {
 		return user, nil, nil, err
@@ -267,27 +267,27 @@ func writeReport(r *Report, path string) error {
 	if err := f.Close(); err != nil {
 		return err
 	}
-	fmt.Println("\nWhat a stranger could learn:")
+	fmt.Println("\n" + boldCyan("=== What a stranger could learn ==="))
 	for _, n := range r.Findings {
-		fmt.Println("  -", n)
+		fmt.Println("  "+cyan("-"), n)
 	}
 	if len(r.Fixes) > 0 {
-		fmt.Println("\nWhat to fix:")
+		fmt.Println("\n" + boldCyan("=== What to fix ==="))
 	}
 	for _, f := range r.Fixes {
-		fmt.Printf("  [%s] %s\n", f.Level, f.Problem)
+		fmt.Printf("  [%s] %s\n", level(f.Level), f.Problem)
 		if len(f.Where) > 0 {
-			fmt.Println("      commits:", strings.Join(f.Where, ", "))
+			fmt.Println("      commits:", dim(strings.Join(f.Where, ", ")))
 		}
 		if len(f.Files) > 0 {
-			fmt.Println("      files:  ", strings.Join(f.Files, ", "))
+			fmt.Println("      files:  ", dim(strings.Join(f.Files, ", ")))
 		}
-		fmt.Println("      ->", f.How)
+		fmt.Println("      "+green("->"), f.How)
 	}
 	for _, c := range r.Changes {
-		fmt.Println("  *", c)
+		fmt.Println("  "+cyan("*"), c)
 	}
-	fmt.Println("\nReport:", path)
+	fmt.Println("\n"+cyan("[*]"), "Report:", boldCyan(path))
 	return nil
 }
 
@@ -319,7 +319,7 @@ func diagnostic(args []string) error {
 	}
 	var files map[string][]string
 	if !*quick {
-		fmt.Println("Looking inside files")
+		fmt.Println(cyan("[*]"), "Looking inside files")
 		files = scanFiles(repos, traceTerms(report), *workers)
 	}
 	gitEmail, _ := exec.Command("git", "config", "--global", "user.email").Output()
@@ -388,7 +388,7 @@ func anonymize(args []string) error {
 	if err := runKit(*dir); err != nil {
 		return fmt.Errorf("rewrite stopped, nothing was pushed: %w", err)
 	}
-	fmt.Printf("Read %s, then push with: gittrail anonymize -push -dir %s\n", filepath.Join(*dir, "STEPS.txt"), *dir)
+	fmt.Printf(cyan("[*]")+" Read %s, then push with: gittrail anonymize -push -dir %s\n", filepath.Join(*dir, "STEPS.txt"), *dir)
 	return nil
 }
 
@@ -420,8 +420,11 @@ Add -h after a command to see its options.`)
 }
 
 func main() {
+	if color {
+		banner()
+	}
 	if err := run(os.Args[1:]); err != nil && !errors.Is(err, flag.ErrHelp) {
-		fmt.Fprintln(os.Stderr, "gittrail:", err)
+		fmt.Fprintln(os.Stderr, red("gittrail:"), err)
 		os.Exit(1)
 	}
 }

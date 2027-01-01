@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="1010" viewBox="0 0 868 1010" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15">
+<title>gittrail demo in a terminal, on fictional data</title>
+<rect width="868" height="1010" rx="10" fill="#1e1f29"/>
+<rect width="868" height="34" rx="10" fill="#282a36"/>
+<rect y="24" width="868" height="10" fill="#282a36"/>
+<circle cx="20" cy="17" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="17" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="17" r="6" fill="#27c93f"/>
+<text x="434.0" y="22" fill="#6272a4" text-anchor="middle" font-size="12">gittrail — demo (fictional data)</text>
+<text x="20" y="58" fill="#50fa7b" font-weight="bold" textLength="468" xml:space="preserve"> ██████╗ ██╗████████╗████████╗██████╗  █████╗ ██╗██╗</text>
+<text x="20" y="75.5" fill="#50fa7b" font-weight="bold" textLength="468" xml:space="preserve">██╔════╝ ██║╚══██╔══╝╚══██╔══╝██╔══██╗██╔══██╗██║██║</text>
+<text x="20" y="93.0" fill="#50fa7b" font-weight="bold" textLength="468" xml:space="preserve">██║  ███╗██║   ██║      ██║   ██████╔╝███████║██║██║</text>
+<text x="20" y="110.5" fill="#50fa7b" font-weight="bold" textLength="468" xml:space="preserve">██║   ██║██║   ██║      ██║   ██╔══██╗██╔══██║██║██║</text>
+<text x="20" y="128.0" fill="#50fa7b" font-weight="bold" textLength="513" xml:space="preserve">╚██████╔╝██║   ██║      ██║   ██║  ██║██║  ██║██║███████╗</text>
+<text x="20" y="145.5" fill="#50fa7b" font-weight="bold" textLength="513" xml:space="preserve"> ╚═════╝ ╚═╝   ╚═╝      ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚══════╝</text>
+<text x="38" y="171.0" fill="#8be9fd" font-weight="bold" textLength="72" xml:space="preserve">gittrail</text>
+<text x="128" y="171.0" fill="#8be9fd" textLength="315" xml:space="preserve">see and clean your public Git trail</text>
+<text x="443" y="171.0" fill="#f8f8f2" textLength="45" xml:space="preserve">  by </text>
+<text x="488" y="171.0" fill="#8be9fd" font-weight="bold" textLength="63" xml:space="preserve">CtxtArc</text>
+<text x="20" y="214.0" fill="#6272a4" textLength="18" xml:space="preserve">$ </text>
+<text x="38" y="214.0" fill="#f8f8f2" textLength="117" xml:space="preserve">gittrail demo</text>
+<text x="20" y="257.0" fill="#8be9fd" font-weight="bold" textLength="315" xml:space="preserve">=== What a stranger could learn ===</text>
+<text x="38" y="278.5" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="278.5" fill="#f8f8f2" textLength="603" xml:space="preserve"> Old usernames proven by the permanent account ID (1): sleepy-otter</text>
+<text x="38" y="300.0" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="300.0" fill="#f8f8f2" textLength="765" xml:space="preserve"> Real email addresses exposed (2): r.example@employer.example, robin@personal.example</text>
+<text x="38" y="321.5" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="321.5" fill="#f8f8f2" textLength="657" xml:space="preserve"> Names tied to this account (3): Robin Example, pixel-heron, sleepy-otter</text>
+<text x="38" y="343.0" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="343.0" fill="#f8f8f2" textLength="657" xml:space="preserve"> Commit messages contain 2 private-looking details, listed in the report.</text>
+<text x="38" y="364.5" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="364.5" fill="#f8f8f2" textLength="792" xml:space="preserve"> 73 of 86 commits fit the clock of Central Europe. The other 13 may be travel, web edits</text>
+<text x="20" y="386.0" fill="#f8f8f2" textLength="369" xml:space="preserve">    or a machine set to another timezone.</text>
+<text x="38" y="407.5" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="407.5" fill="#f8f8f2" textLength="693" xml:space="preserve"> The quietest 7 hours are 02:00-09:00 local time, a plausible guess at sleep.</text>
+<text x="38" y="429.0" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="429.0" fill="#f8f8f2" textLength="378" xml:space="preserve"> Busiest day: Monday, with 15% of commits.</text>
+<text x="38" y="450.5" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="450.5" fill="#f8f8f2" textLength="468" xml:space="preserve"> Longest silence: 63 days, 2024-11-03 to 2025-01-06.</text>
+<text x="38" y="472.0" fill="#8be9fd" textLength="9" xml:space="preserve">-</text>
+<text x="47" y="472.0" fill="#f8f8f2" textLength="783" xml:space="preserve"> Commits by unmatched people: 6. Any that are yours can be added with -also "old name".</text>
+<text x="20" y="515.0" fill="#8be9fd" font-weight="bold" textLength="171" xml:space="preserve">=== What to fix ===</text>
+<text x="20" y="536.5" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="536.5" fill="#ff5555" font-weight="bold" textLength="36" xml:space="preserve">high</text>
+<text x="83" y="536.5" fill="#f8f8f2" textLength="405" xml:space="preserve">] Remove the email r.example@employer.example</text>
+<text x="20" y="558.0" fill="#f8f8f2" textLength="135" xml:space="preserve">      commits: </text>
+<text x="155" y="558.0" fill="#6272a4" textLength="117" xml:space="preserve">dotfiles (12)</text>
+<text x="74" y="579.5" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="579.5" fill="#f8f8f2" textLength="387" xml:space="preserve"> Rewrite it with: gittrail anonymize -files</text>
+<text x="20" y="601.0" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="601.0" fill="#ff5555" font-weight="bold" textLength="36" xml:space="preserve">high</text>
+<text x="83" y="601.0" fill="#f8f8f2" textLength="369" xml:space="preserve">] Remove the email robin@personal.example</text>
+<text x="20" y="622.5" fill="#f8f8f2" textLength="135" xml:space="preserve">      commits: </text>
+<text x="155" y="622.5" fill="#6272a4" textLength="126" xml:space="preserve">synth-toy (73)</text>
+<text x="74" y="644.0" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="644.0" fill="#f8f8f2" textLength="387" xml:space="preserve"> Rewrite it with: gittrail anonymize -files</text>
+<text x="20" y="665.5" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="665.5" fill="#ff5555" font-weight="bold" textLength="36" xml:space="preserve">high</text>
+<text x="83" y="665.5" fill="#f8f8f2" textLength="342" xml:space="preserve">] Remove the old username sleepy-otter</text>
+<text x="20" y="687.0" fill="#f8f8f2" textLength="135" xml:space="preserve">      commits: </text>
+<text x="155" y="687.0" fill="#6272a4" textLength="108" xml:space="preserve">old-site (1)</text>
+<text x="74" y="708.5" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="708.5" fill="#f8f8f2" textLength="387" xml:space="preserve"> Rewrite it with: gittrail anonymize -files</text>
+<text x="20" y="730.0" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="730.0" fill="#ffb86c" font-weight="bold" textLength="54" xml:space="preserve">medium</text>
+<text x="101" y="730.0" fill="#f8f8f2" textLength="513" xml:space="preserve">] Commit messages show a private home folder: /home/robin</text>
+<text x="20" y="751.5" fill="#f8f8f2" textLength="135" xml:space="preserve">      commits: </text>
+<text x="155" y="751.5" fill="#6272a4" textLength="108" xml:space="preserve">old-site (1)</text>
+<text x="74" y="773.0" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="773.0" fill="#f8f8f2" textLength="387" xml:space="preserve"> Rewrite it with: gittrail anonymize -files</text>
+<text x="20" y="794.5" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="794.5" fill="#ffb86c" font-weight="bold" textLength="54" xml:space="preserve">medium</text>
+<text x="101" y="794.5" fill="#f8f8f2" textLength="603" xml:space="preserve">] Commit messages show a private internal address: http://nas.local</text>
+<text x="20" y="816.0" fill="#f8f8f2" textLength="135" xml:space="preserve">      commits: </text>
+<text x="155" y="816.0" fill="#6272a4" textLength="108" xml:space="preserve">old-site (1)</text>
+<text x="74" y="837.5" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="837.5" fill="#f8f8f2" textLength="387" xml:space="preserve"> Rewrite it with: gittrail anonymize -files</text>
+<text x="20" y="859.0" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="859.0" fill="#8be9fd" font-weight="bold" textLength="45" xml:space="preserve">check</text>
+<text x="92" y="859.0" fill="#f8f8f2" textLength="360" xml:space="preserve">] Commits by people I don't recognise: 6</text>
+<text x="74" y="880.5" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="880.5" fill="#f8f8f2" textLength="693" xml:space="preserve"> See "other" under All contributors. If a name is yours, run again with -also</text>
+<text x="20" y="902.0" fill="#f8f8f2" textLength="144" xml:space="preserve">         "name".</text>
+<text x="20" y="923.5" fill="#f8f8f2" textLength="27" xml:space="preserve">  [</text>
+<text x="47" y="923.5" fill="#6272a4" textLength="72" xml:space="preserve">optional</text>
+<text x="119" y="923.5" fill="#f8f8f2" textLength="405" xml:space="preserve">] Commit times show your timezone and routine</text>
+<text x="74" y="945.0" fill="#50fa7b" font-weight="bold" textLength="18" xml:space="preserve">-&gt;</text>
+<text x="92" y="945.0" fill="#f8f8f2" textLength="711" xml:space="preserve"> Add -utc to anonymize to hide the timezone. The hours themselves stay visible.</text>
+<text x="20" y="988.0" fill="#8be9fd" textLength="27" xml:space="preserve">[*]</text>
+<text x="47" y="988.0" fill="#f8f8f2" textLength="81" xml:space="preserve"> Report: </text>
+<text x="128" y="988.0" fill="#8be9fd" font-weight="bold" textLength="162" xml:space="preserve">gittrail-demo.html</text>
+</svg>

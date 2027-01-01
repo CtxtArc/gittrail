@@ -1,12 +1,18 @@
 # gittrail
 
+[![CI](https://github.com/CtxtArc/gittrail/actions/workflows/ci.yml/badge.svg)](https://github.com/CtxtArc/gittrail/actions/workflows/ci.yml)
+[![Go](https://img.shields.io/github/go-mod/go-version/CtxtArc/gittrail)](go.mod)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
 **See what your public Git history says about you, then clean it up.**
 
 Every commit carries a name, an email and a time with its UTC offset. Across a few
 hundred public commits, that can reveal an old username, a private address, the region
 you live in and roughly when you sleep. Renaming your GitHub account doesn't hide it.
 
-gittrail shows you that trail and helps you remove it. It works on your own account.
+gittrail shows you that trail and helps you remove it.
+
+![gittrail demo listing what a fictional developer's Git history reveals, and what to fix](assets/demo.svg)
 
 Try it on a fictional developer, offline:
 
@@ -39,6 +45,8 @@ This writes an HTML report with:
 Use `-email you@example.com` for an address you are happy to show, and `-also "old name"`
 for other names of yours. Save a report with `-json before.json`, then see what changed
 later with `-compare before.json`.
+
+Colors and the banner only appear in a terminal. Set `NO_COLOR=1` to turn them off.
 
 ### Look for your own words
 
@@ -75,11 +83,6 @@ old history back. Keep the `gittrail-fix` folder private: it holds your old hist
 - Only public repos are scanned. Issues, pull requests and release files are not.
 - Names, emails and dates in Git are self-declared: treat them as clues, not proof.
 
-## Why only your own account?
-
-The same report about someone else would be a profile of them, made without their
-knowledge. gittrail exists to help people see and shrink their own trail.
-
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE.md)
