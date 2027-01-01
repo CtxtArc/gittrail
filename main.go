@@ -6,8 +6,9 @@
 //	gittrail find-sensitive   look for your own words in commits and files
 //	gittrail demo         report on a fictional developer, offline
 //
-// Without a username it uses the account signed in through gh or GITHUB_TOKEN,
-// or the one set in owner.go, which needs no sign-in.
+// Give it any GitHub username, no sign-in needed. Without one it uses the account
+// signed in through gh or GITHUB_TOKEN, or the one set in owner.go. Looking inside
+// files with diagnostic -deep always needs a sign-in.
 package main
 
 import (
@@ -172,12 +173,16 @@ func collect(repos []Repo, workers int) (commits []Commit, scanned int, err erro
 	return commits, scanned, nil
 }
 
+var errSignIn = errors.New("run `gh auth login` or set GITHUB_TOKEN")
+
 // account returns the given user, or else the owner of this copy, or else the
 // signed-in user, with their public repos.
-
 func account(login string) (User, []Repo, error) {
 	var user User
 	if login != "" {
+		if !validUser.MatchString(login) {
+			return user, nil, fmt.Errorf("%q is not a GitHub username", login)
+		}
 		if err := getJSON("/users/"+login, &user); err != nil {
 			return user, nil, fmt.Errorf("could not read account %s: %w", login, err)
 		}
@@ -189,7 +194,7 @@ func account(login string) (User, []Repo, error) {
 	if ownerID != 0 {
 		path = fmt.Sprintf("/user/%d", ownerID)
 	} else if token() == "" {
-		return user, nil, errors.New("not signed in: run `gh auth login` or set GITHUB_TOKEN")
+		return user, nil, fmt.Errorf("give a username, or sign in to use your own account: %w", errSignIn)
 	}
 	if err := getJSON(path, &user); err != nil {
 		return user, nil, fmt.Errorf("could not read your account: %w", err)
@@ -295,7 +300,7 @@ func diagnostic(args []string) error {
 	fs := flag.NewFlagSet("diagnostic", flag.ContinueOnError)
 	output := fs.String("o", "gittrail-report.html", "report file")
 	jsonOut := fs.String("json", "", "also save the report as JSON, for -compare later")
-	quick := fs.Bool("quick", false, "skip looking inside files")
+	deep := fs.Bool("deep", false, "also look inside files, now and in the past (needs a sign-in)")
 	compare := fs.String("compare", "", "earlier JSON report to compare with")
 	email := fs.String("email", "", "address you are happy to show, not flagged as exposed")
 	also := fs.String("also", "", "other names or emails of yours, separated by commas")
@@ -306,6 +311,9 @@ func diagnostic(args []string) error {
 	}
 	if err := checkEmail(*email); err != nil {
 		return err
+	}
+	if *deep && token() == "" {
+		return fmt.Errorf("-deep needs a sign-in: %w", errSignIn)
 	}
 	var old *Report
 	if *compare != "" {
@@ -318,12 +326,17 @@ func diagnostic(args []string) error {
 		return err
 	}
 	var files map[string][]string
-	if !*quick {
+	if *deep {
 		fmt.Println(cyan("[*]"), "Looking inside files")
 		files = scanFiles(repos, traceTerms(report), *workers)
 	}
-	gitEmail, _ := exec.Command("git", "config", "--global", "user.email").Output()
-	report.Fixes = buildFixes(user, report, files, strings.TrimSpace(string(gitEmail)), os.Getenv("USER"))
+	// This computer's own settings say nothing about somebody else's account.
+	var gitEmail, localUser string
+	if login == "" || user.ID == ownerID {
+		out, _ := exec.Command("git", "config", "--global", "user.email").Output()
+		gitEmail, localUser = strings.TrimSpace(string(out)), os.Getenv("USER")
+	}
+	report.Fixes = buildFixes(user, report, files, gitEmail, localUser)
 	if old != nil {
 		if !strings.EqualFold(old.Login, report.Login) {
 			return fmt.Errorf("%s is a report about %s", *compare, old.Login)
@@ -411,7 +424,8 @@ func run(args []string) error {
 		return commands[args[0]](args[1:])
 	}
 	return errors.New(`choose a command:
-  gittrail diagnostic   report what your history reveals
+  gittrail diagnostic [username]
+                        report what the history reveals, -deep to search files too
   gittrail anonymize    rewrite it under one identity, locally first
   gittrail find-sensitive "word" -words list.txt
                         look for your own words in commits and files

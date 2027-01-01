@@ -26,13 +26,19 @@ gittrail demo
 You need Go 1.21+ and Git. `anonymize` also needs
 [git-filter-repo](https://github.com/newren/git-filter-repo).
 
-Sign in with `gh auth login`, or set `GITHUB_TOKEN`.
+Give it any GitHub username, no sign-in needed. Signing in with `gh auth login` or
+`GITHUB_TOKEN` lets you leave the username out to use your own account, raises GitHub's
+rate limit, and unlocks `-deep`.
 
-### See your trail
+### See a trail
 
 ```
-gittrail diagnostic
+gittrail diagnostic username
+gittrail diagnostic username -deep
 ```
+
+`-deep` also looks inside files, current and past, for the old usernames and emails it
+found. It is slower and needs a sign-in.
 
 This writes an HTML report with:
 
@@ -55,7 +61,8 @@ gittrail find-sensitive "my street" -words words.txt
 ```
 
 Searches files, older versions, commit messages, and author names and emails. Put one
-word or sentence per line in `words.txt`, and don't commit that file.
+word or sentence per line in `words.txt`, and don't commit that file. Add
+`-user username` to search another account, no sign-in needed.
 
 ### Clean it up
 

@@ -139,6 +139,7 @@ func repoCounts(hits []Hit) string {
 func findSensitive(args []string) error {
 	fs := flag.NewFlagSet("find-sensitive", flag.ContinueOnError)
 	list := fs.String("words", "", "file with one word or sentence per line, # for comments")
+	login := fs.String("user", "", "GitHub username to search (default: your account)")
 	output := fs.String("o", "gittrail-sensitive.html", "report file")
 	workers := fs.Int("j", 8, "repos to clone at once")
 	words, err := parseList(fs, args)
@@ -164,7 +165,7 @@ func findSensitive(args []string) error {
 	if len(words) == 0 {
 		return errors.New(`nothing to look for: gittrail find-sensitive "a word" "a sentence" -words words.txt`)
 	}
-	user, repos, err := account("")
+	user, repos, err := account(*login)
 	if err != nil {
 		return err
 	}

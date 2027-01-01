@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"flag"
 	"fmt"
 	"net/http"
@@ -200,10 +201,14 @@ func TestRewriteToChosenEmail(t *testing.T) {
 	}
 }
 
-func TestScansOnlySignedInAccount(t *testing.T) {
+func TestScanPicksAccount(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/repos") {
 			fmt.Fprint(w, "[]")
+			return
+		}
+		if r.URL.Path == "/users/someone" {
+			fmt.Fprint(w, `{"id":7,"login":"someone"}`)
 			return
 		}
 		fmt.Fprint(w, `{"id":42,"login":"me"}`)
@@ -220,19 +225,50 @@ func TestScansOnlySignedInAccount(t *testing.T) {
 			t.Error(login, u, err)
 		}
 	}
-	if _, _, _, err := scan("someone", "", "", 1); err == nil {
-		t.Error("scanned another account")
-	}
 	token = func() string { return "" }
+	if u, _, _, err := scan("someone", "", "", 1); err != nil || u.ID != 7 {
+		t.Error("username without signing in:", u, err)
+	}
 	if _, _, _, err := scan("", "", "", 1); err == nil {
 		t.Error("scanned without signing in")
 	}
 	ownerID = 42
-	if _, _, _, err := scan("", "", "", 1); err != nil {
-		t.Error("owner had to sign in:", err)
+	if u, _, _, err := scan("", "", "", 1); err != nil || u.ID != 42 {
+		t.Error("owner had to sign in:", u, err)
 	}
-	if _, _, _, err := scan("someone", "", "", 1); err == nil {
-		t.Error("owner copy scanned another account")
+	if u, _, _, err := scan("someone", "", "", 1); err != nil || u.ID != 7 {
+		t.Error("username did not override the owner:", u, err)
+	}
+}
+
+func TestDeepNeedsSignIn(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if strings.HasSuffix(r.URL.Path, "/repos") {
+			fmt.Fprint(w, "[]")
+			return
+		}
+		fmt.Fprint(w, `{"id":7,"login":"someone"}`)
+	}))
+	defer srv.Close()
+	oldBase, oldToken := apiBase, token
+	defer func() { apiBase, token = oldBase, oldToken }()
+	apiBase, token = srv.URL, func() string { return "" }
+	out := filepath.Join(t.TempDir(), "r.html")
+	if err := diagnostic([]string{"someone", "-o", out}); err != nil {
+		t.Error("plain scan needed a sign-in:", err)
+	}
+	if err := findSensitive([]string{"word", "-user", "someone", "-o", out}); err != nil {
+		t.Error("find-sensitive needed a sign-in:", err)
+	}
+	if err := diagnostic([]string{"someone", "-deep", "-o", out}); !errors.Is(err, errSignIn) {
+		t.Error("deep scan ran without a sign-in:", err)
+	}
+	token = func() string { return "test" }
+	if err := diagnostic([]string{"someone", "-deep", "-o", out}); err != nil {
+		t.Error("signed-in deep scan:", err)
+	}
+	if _, _, err := account("../user"); err == nil {
+		t.Error("accepted an invalid username")
 	}
 }
 
